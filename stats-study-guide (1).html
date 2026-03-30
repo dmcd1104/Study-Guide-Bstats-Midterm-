@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stats Midterm Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1a1814;
+  --ink2: #4a4740;
+  --ink3: #8a8680;
+  --accent: #c84b2f;
+  --accent2: #2f6bc8;
+  --accent3: #2c8a5a;
+  --border: #e0ddd6;
+  --hover: #f0ede6;
+  --tag-red-bg: #fdecea; --tag-red-txt: #8b2b1a;
+  --tag-blue-bg: #e8f0fd; --tag-blue-txt: #1a3f7a;
+  --tag-green-bg: #e8f5ee; --tag-green-txt: #174d32;
+  --tag-amber-bg: #fdf3e3; --tag-amber-txt: #7a4a10;
+  --tag-purple-bg: #f0eeff; --tag-purple-txt: #3d2a8a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist Mono', monospace;
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── layout ── */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 0 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.sidebar-brand h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.sidebar-brand p {
+  font-size: 0.65rem;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+.sidebar-section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding: 0 1.25rem;
+  margin-bottom: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.35rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--ink2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.nav-link:hover { background: var(--hover); color: var(--ink); border-left-color: var(--border); }
+.nav-link.active { background: var(--hover); color: var(--accent); border-left-color: var(--accent); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.65rem;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+
+.main { flex: 1; padding: 3rem 2.5rem 6rem; max-width: 860px; }
+
+/* ── page header ── */
+.page-header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.75rem; }
+.page-header h2 { font-family: 'Instrument Serif', serif; font-size: 2.5rem; line-height: 1.1; color: var(--ink); font-weight: 400; }
+.page-header h2 em { color: var(--accent); font-style: italic; }
+.page-header p { margin-top: 0.75rem; font-size: 0.8rem; color: var(--ink2); max-width: 520px; line-height: 1.7; }
+
+/* ── section ── */
+.section { margin-bottom: 3.5rem; scroll-margin-top: 2rem; }
+.section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.section-num { font-size: 0.65rem; color: var(--ink3); letter-spacing: 0.1em; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: 1.4rem; font-weight: 400; color: var(--ink); }
+.tip-badge { font-size: 0.6rem; background: var(--tag-amber-bg); color: var(--tag-amber-txt); padding: 2px 8px; border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase; margin-left: auto; }
+
+.bullets { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.bullet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bullet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.bullet-head:hover { background: var(--hover); }
+
+.bullet-marker { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.m-red    { background: var(--accent); }
+.m-blue   { background: var(--accent2); }
+.m-green  { background: var(--accent3); }
+
+.bullet-lbl { font-size: 0.8rem; font-weight: 500; color: var(--ink); flex: 1; }
+.bullet-chev { font-size: 0.7rem; color: var(--ink3); transition: transform 0.2s; }
+.bullet-chev.open { transform: rotate(90deg); }
+
+.bullet-body { display: none; padding: 0 1rem 0.9rem 2.2rem; }
+.bullet-body.open { display: block; }
+.bullet-def { font-size: 0.78rem; color: var(--ink2); line-height: 1.75; }
+
+.memory-tip {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--tag-amber-bg);
+  border-left: 2px solid #d4860f;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.72rem;
+  color: var(--tag-amber-txt);
+  line-height: 1.6;
+}
+.memory-tip strong { font-weight: 500; }
+
+.formula-box {
+  margin-top: 0.5rem;
+  background: #f7f5f0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+/* ── variable key ── */
+.var-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+
+.var-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: border-color 0.15s;
+}
+.var-card:hover { border-color: #c8c4bc; }
+
+.var-sym { font-family: 'Instrument Serif', serif; font-size: 1.4rem; min-width: 36px; color: var(--accent); line-height: 1.2; }
+.var-right { flex: 1; }
+.var-name { font-size: 0.75rem; font-weight: 500; color: var(--ink); }
+.var-desc { font-size: 0.7rem; color: var(--ink2); line-height: 1.6; margin-top: 2px; }
+.var-cat { display: inline-block; font-size: 0.6rem; padding: 1px 6px; border-radius: 2px; margin-top: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.cat-pop  { background: var(--tag-blue-bg);   color: var(--tag-blue-txt); }
+.cat-samp { background: var(--tag-green-bg);  color: var(--tag-green-txt); }
+.cat-test { background: var(--tag-amber-bg);  color: var(--tag-amber-txt); }
+.cat-hyp  { background: var(--tag-purple-bg); color: var(--tag-purple-txt); }
+.cat-est  { background: var(--tag-red-bg);    color: var(--tag-red-txt); }
+
+/* ── flashcards ── */
+.fc-area { }
+.fc-progress { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+.fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: background 0.15s; }
+.fc-dot.seen { background: var(--accent3); }
+.fc-dot.current { background: var(--accent); }
+
+.fc-wrap {
+  perspective: 1000px;
+  height: 160px;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.75rem;
+}
+
+.fc-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.fc-inner.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  gap: 0.4rem;
+}
+.fc-face.back { transform: rotateY(180deg); }
+.fc-tag { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
+.fc-q { font-family: 'Instrument Serif', serif; font-size: 1.2rem; color: var(--ink); }
+.fc-a { font-size: 0.75rem; color: var(--ink2); line-height: 1.7; white-space: pre-line; }
+
+.fc-row { display: flex; gap: 8px; }
+.fc-btn {
+  flex: 1; padding: 0.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; font-family: 'Geist Mono', monospace;
+  font-size: 0.75rem; color: var(--ink2);
+  cursor: pointer; transition: background 0.15s;
+}
+.fc-btn:hover { background: var(--hover); }
+.fc-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fc-btn.primary:hover { background: #333; }
+.fc-ctr { font-size: 0.7rem; color: var(--ink3); text-align: center; margin-top: 0.4rem; }
+
+/* ── tips section ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.tip-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.tip-title { font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+.tip-body { font-size: 0.73rem; color: var(--ink2); line-height: 1.7; }
+.tip-body strong { color: var(--ink); font-weight: 500; }
+
+/* ── search bar ── */
+.search-row { margin-bottom: 1rem; }
+.search-row input {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-row input:focus { border-color: #a8a4a0; }
+
+/* ── decision tree ── */
+.tree { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+.tree-node { margin-bottom: 0.5rem; }
+.tree-q { font-size: 0.78rem; font-weight: 500; color: var(--ink); }
+.tree-branch { padding-left: 1.25rem; border-left: 1px dashed var(--border); margin-left: 0.4rem; margin-top: 0.3rem; margin-bottom: 0.75rem; }
+.tree-option { font-size: 0.73rem; color: var(--ink2); padding: 0.25rem 0; }
+.tree-option span { display: inline-block; background: var(--hover); border-radius: 3px; padding: 1px 6px; margin-right: 6px; font-size: 0.68rem; color: var(--ink3); }
+.tree-result { display: inline-block; background: var(--tag-red-bg); color: var(--tag-red-txt); font-size: 0.7rem; padding: 2px 8px; border-radius: 3px; margin-top: 3px; }
+.tree-result.blue { background: var(--tag-blue-bg); color: var(--tag-blue-txt); }
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .main { padding: 2rem 1.25rem 4rem; }
+  .tips-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Stats<br><em>Midterm</em></h1>
+    <p>Study Guide</p>
+  </div>
+
+  <div class="sidebar-section-label">Topics</div>
+  <a class="nav-link" href="#systems">01 Systems thinking</a>
+  <a class="nav-link" href="#focus">02 Statistical focus</a>
+  <a class="nav-link" href="#measurement">03 Measurement</a>
+  <a class="nav-link" href="#descriptives">04 Descriptive measures</a>
+  <a class="nav-link" href="#viz">05 Visualization</a>
+  <a class="nav-link" href="#prob">06 Probability</a>
+  <a class="nav-link" href="#probtype">07 Problem types</a>
+  <a class="nav-link" href="#estimation">08 Estimation</a>
+  <a class="nav-link" href="#hypothesis">09 Hypothesis testing</a>
+
+  <div class="sidebar-section-label">Reference</div>
+  <a class="nav-link" href="#variables">Variable key</a>
+  <a class="nav-link" href="#tree">Test statistic tree</a>
+  <a class="nav-link" href="#flashcards">Flashcards</a>
+  <a class="nav-link" href="#studytips">Study tips</a>
+
+  <div class="sidebar-footer">Click any topic to expand it.<br>Flashcards at bottom.</div>
+</nav>
+
+<!-- Main content -->
+<main class="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Statistics · Midterm Prep</div>
+    <h2>Your complete<br><em>study guide</em></h2>
+    <p>Every topic from the study guide with full explanations, memory tips, formulas, a variable key, decision tree, and 20 flashcards. Click any bullet to expand it.</p>
+  </div>
+
+  <!-- ── 01 Systems ── -->
+  <div class="section" id="systems">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Systems thinking</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">The iceberg model</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Most of what drives events is hidden below the surface. Events (visible tip) are caused by patterns of behavior → underlying structures → mental models at the deep base. To actually fix a problem, you must address the root structure — not just the visible event.</div>
+          <div class="memory-tip"><strong>🧊 Remember:</strong> Think of an actual iceberg. You see the crash (the event), but the real mass is invisible. Your professor cares that you understand WHY problems recur — because the structure beneath keeps generating them.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Purpose, hierarchy & emergence</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Every system has three root ideas: <strong>Purpose</strong> — why the system exists and what it's trying to achieve. <strong>Hierarchy</strong> — systems are nested inside larger systems (a department inside a company inside an industry). <strong>Emergence</strong> — properties arise from interactions that no single part has alone (e.g. teamwork, culture, traffic jams).</div>
+          <div class="memory-tip"><strong>💡 PHE mnemonic:</strong> "Purpose drives Hierarchy, Hierarchy produces Emergence." A football team (hierarchy) has a goal to win (purpose), but the team chemistry that actually wins games is emergent — no single player has it.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Flowcharting: real work vs. complexity</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">A flowchart maps the actual steps in a process. "Real work" is what employees actually do day-to-day. "Complexity" is the full picture — all branches, feedback loops, exceptions, and rework loops. Comparing the two reveals hidden waste and inefficiency. If you only map the ideal process, you miss where things actually break down.</div>
+          <div class="memory-tip"><strong>💡 Think of it like GPS vs. reality:</strong> The GPS shows the ideal route (real work flow). Actual traffic, detours, and road closures are the complexity. The gap between them is where improvement lives.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 02 Focus ── -->
+  <div class="section" id="focus">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Focus of statistical analysis</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Process vs. population</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Process focus:</strong> Studies ongoing operations over time (e.g. a manufacturing line). Goal is to understand variation and improve consistency going forward. The "population" is theoretically infinite future outputs. <strong>Population focus:</strong> Studies a defined, finite group at one point in time. Goal is to make inferences about that group from a sample (e.g. surveying voters).</div>
+          <div class="memory-tip"><strong>💡 Key distinction:</strong> Is your data a snapshot of a fixed group, or an ongoing stream of outputs? If it's ongoing, it's a process. If it's a defined group, it's a population.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Observational study vs. experiment</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Observational study:</strong> Researcher watches and records without intervening. No variable is manipulated. Can reveal associations but cannot prove cause-and-effect (confounding variables may lurk). Example: observing that coffee drinkers have lower disease rates. <strong>Experiment:</strong> Researcher manipulates one or more independent variables and randomly assigns subjects to groups. Proper controls isolate causation. Example: randomly assigning patients to coffee vs. no-coffee groups.</div>
+          <div class="memory-tip"><strong>🔑 The golden rule:</strong> Only experiments with random assignment can establish causation. Observational studies can only show correlation. Exam questions often test whether you can identify which is which.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Random sampling</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Every member of the population has an equal chance of being selected. This eliminates selection bias and ensures the sample is representative. Without random sampling, your statistics describe only your sample — not the population — and inference breaks down entirely.</div>
+          <div class="memory-tip"><strong>💡 Why it matters for inference:</strong> All confidence intervals and hypothesis tests mathematically assume random sampling. If your sample isn't random, the math doesn't apply.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 03 Measurement ── -->
+  <div class="section" id="measurement">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Measurement</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Observation vs. interrogation</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Observation:</strong> Data collected by watching behavior directly — no asking required. Examples: scanning purchase data, counting cars at an intersection. Less prone to self-report bias but can miss context and intent. <strong>Interrogation:</strong> Data collected by asking people — surveys, interviews, questionnaires. Can capture opinions and intent but vulnerable to lying, misremembering, and social desirability bias.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">The four scales of measurement</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">
+            <strong>Nominal:</strong> Categories only — no order, no math. Same or different. Examples: colors, brand names, zip codes. Only valid stat: mode, frequency counts.<br><br>
+            <strong>Ordinal:</strong> Ordered categories but unequal/unknown intervals. You know rank but not distance. Examples: survey ratings (poor/fair/good), finishing positions. Valid: median, percentiles.<br><br>
+            <strong>Interval:</strong> Equal intervals but no true zero — zero is arbitrary and doesn't mean "none." Example: temperature in °F (0°F doesn't mean no temperature). Valid: mean, std dev. Ratios are NOT meaningful (40°F is not "twice as warm" as 20°F).<br><br>
+            <strong>Ratio:</strong> Equal intervals AND a true zero (zero means complete absence). Examples: height, weight, income, time. All statistics valid. Ratios are meaningful (200 lbs is twice 100 lbs).
+          </div>
+          <div class="memory-tip"><strong>🔑 NOIR mnemonic:</strong> Nominal → Ordinal → Interval → Ratio. Each level adds a property. The higher you go, the more math you can do. Ratio is the richest scale.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Accuracy: unbiased & reliable</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Unbiased:</strong> On average, your measurements hit the true value. No systematic over- or under-estimation. <strong>Reliable:</strong> Repeated measurements give consistent results — low variability. A measurement can be reliable but biased (consistently wrong in the same direction), or unbiased but unreliable (scattered around the truth). You need both for quality data.</div>
+          <div class="memory-tip"><strong>🎯 Target analogy:</strong> Reliable but biased = shots clustered together but off-center. Unbiased but unreliable = shots scattered around the center. Reliable AND unbiased = shots clustered at the center. That's the goal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 04 Descriptives ── -->
+  <div class="section" id="descriptives">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Numerical descriptive measures</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Mean, median & when to use each</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Mean (x̄):</strong> Sum ÷ n. Sensitive to outliers — one extreme value pulls it hard. Best for symmetric distributions with no outliers. <strong>Median:</strong> Middle value when sorted. Resistant to outliers. Use when data is skewed (e.g. income distributions where a few billionaires would distort the mean).</div>
+          <div class="memory-tip"><strong>💡 Rule of thumb:</strong> If mean ≠ median by much, the distribution is skewed. The mean gets "pulled" toward the tail. Median stays near the center.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Variance & standard deviation</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Variance (σ² or s²):</strong> Average of squared deviations from the mean. Squaring makes all deviations positive but also changes the units (e.g. dollars² — not interpretable). <strong>Standard deviation (σ or s):</strong> Square root of variance. Returns to original units. Measures average distance from the mean. Small σ = data clustered tightly; large σ = data spread widely.</div>
+          <div class="formula-box">s² = Σ(xᵢ − x̄)² / (n−1)     s = √s²</div>
+          <div class="memory-tip"><strong>💡 Why n−1?</strong> Using n−1 (Bessel's correction) makes s² an unbiased estimator of σ². Using n would systematically underestimate the population variance.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Z-score</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Tells you how many standard deviations a value is above or below the mean. Standardizes values so you can compare across different scales. Z = 0 means exactly at the mean. Z = +2 means 2 SDs above. Z = −1 means 1 SD below.</div>
+          <div class="formula-box">Z = (x − μ) / σ</div>
+          <div class="memory-tip"><strong>💡 Use Z-scores to:</strong> Compare apples to oranges (e.g. a score on two different exams), find percentiles using Z-tables, and identify outliers (|Z| > 3 is unusual).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 05 Visualization ── -->
+  <div class="section" id="viz">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Visualization & graphs</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Cross-sectional vs. time-series data</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Cross-sectional:</strong> Multiple subjects at one point in time. Use bar charts, histograms, or pie charts to compare groups. Example: sales by region this quarter. <strong>Time-series:</strong> One subject measured at successive time intervals. Use line charts to show trends, cycles, and seasonality. Example: monthly revenue over 3 years.</div>
+          <div class="memory-tip"><strong>💡 Quick test:</strong> If you can ask "compared to whom?" it's cross-sectional. If you can ask "compared to when?" it's time-series.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Graphs for studying relationships</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Scatter plots show the relationship between two quantitative variables. Each point = one observation (x, y pair). Use them to assess correlation: direction (positive slopes up, negative slopes down), strength (tight clustering = strong), and form (linear vs. curved). Remember: correlation does not imply causation.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Deceptive graphing practices</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Common tricks to watch for: <strong>Truncated y-axis</strong> (starting at something other than zero makes small differences look huge). <strong>Inconsistent intervals</strong> (uneven spacing on axes distorts trends). <strong>3D charts</strong> (distort area perception — 3D pie charts are notorious). <strong>Cherry-picked time ranges</strong> (showing only the favorable window). <strong>Area encoding 1D data</strong> (doubling a circle's radius quadruples its area — misleading).</div>
+          <div class="memory-tip"><strong>🔑 Exam tip:</strong> Always check the y-axis. Does it start at zero? Are the intervals equal? If not, question what's being hidden.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 06 Probability ── -->
+  <div class="section" id="prob">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Probability & distributions</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Discrete vs. continuous random variables</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Discrete:</strong> Countable outcomes with gaps between values. Example: number of defective products (0, 1, 2, 3...). You can list all possible values. <strong>Continuous:</strong> Can take any value in a range — infinitely many possibilities. Example: exact height, time, temperature. Probability of any single exact value = 0; you calculate probability over a range (area under the curve).</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Normal distribution</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Bell-shaped, symmetric about the mean μ. Defined entirely by two parameters: μ (center) and σ (spread). The empirical rule: 68% of data falls within ±1σ, 95% within ±2σ, 99.7% within ±3σ. The normal distribution is the foundation of most inferential statistics.</div>
+          <div class="formula-box">68–95–99.7 rule: μ±1σ / μ±2σ / μ±3σ</div>
+          <div class="memory-tip"><strong>💡 Shape memory:</strong> The larger σ is, the flatter and wider the bell. Smaller σ = taller and narrower. μ slides the bell left or right without changing its shape.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Z-distribution (standard normal)</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">A special normal distribution with μ = 0 and σ = 1. Any normal distribution can be converted to Z: Z = (x − μ) / σ. Z-tables give you the cumulative area (probability) to the left of any Z value. This lets you solve any normal probability problem by standardizing first.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">t-distribution</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Like the normal but with heavier tails — more probability mass in the extremes. This accounts for extra uncertainty when σ is unknown (which is almost always in practice). Controlled by degrees of freedom df = n − 1. As df increases (as n grows), the t-distribution approaches the standard normal. Rule of thumb: use t when n < 30 or σ is unknown.</div>
+          <div class="memory-tip"><strong>💡 Why heavier tails?</strong> Because estimating σ from the sample introduces extra uncertainty — we need wider critical values to account for that. The t-distribution is more "cautious" than Z.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Sampling distribution of the sample mean</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Imagine drawing thousands of random samples of size n and computing x̄ for each. Those x̄ values form a distribution. Its mean = μ (same as the population). Its standard deviation = σ/√n — called the standard error. By the Central Limit Theorem, this distribution approaches normal as n increases, regardless of the population shape.</div>
+          <div class="formula-box">SE = σ/√n     Mean of x̄ = μ</div>
+          <div class="memory-tip"><strong>🔑 Central Limit Theorem (CLT):</strong> This is one of the most important theorems in all of statistics. It's WHY we can use normal-distribution math on sample means even when the population isn't normal — as long as n is large enough (roughly n ≥ 30).</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Uniform distribution</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Every outcome in a range [a, b] is equally likely. The probability density is flat (a rectangle). Used when there is no reason to favor any value over another. Example: a random number generator between 0 and 1. Mean = (a+b)/2, calculated probability = (desired range) / (total range).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 07 Problem Types ── -->
+  <div class="section" id="probtype">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Probability problem types</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Forward: given x, find probability</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">You know the value (x) and want the probability of getting that value or more/less extreme. Steps: 1) Compute Z = (x − μ) / σ. 2) Look up the Z value in the Z-table to get the area to the left. 3) Adjust for greater than / between / etc. by using complements or subtracting areas.</div>
+          <div class="formula-box">Z = (x − μ) / σ  →  then use Z-table</div>
+          <div class="memory-tip"><strong>Example:</strong> "What % of students score above 85?" → Compute Z, look up the table area, subtract from 1.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Reverse: given probability, find x</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">You know the desired probability (e.g. the top 10%) and want the cutoff x value. Steps: 1) Identify the cumulative probability needed. 2) Look up that probability in the Z-table to find Z. 3) Solve x = μ + Z·σ.</div>
+          <div class="formula-box">x = μ + Z · σ</div>
+          <div class="memory-tip"><strong>Example:</strong> "What score puts you in the top 5%?" → Top 5% = area 0.95 to the left → find Z ≈ 1.645 → solve x = μ + 1.645σ.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 08 Estimation ── -->
+  <div class="section" id="estimation">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Estimation of mean</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">Point estimator</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">A single number used to estimate a population parameter. The sample mean x̄ is the point estimator for μ. It's our best single guess, but it carries zero information about precision or uncertainty — you don't know how close it is to the truth. That's why we use confidence intervals.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Confidence interval</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">A range of plausible values for μ: x̄ ± (Z* × SE). The confidence level (e.g. 95%) describes the long-run reliability of the procedure: if you repeated this 100 times, about 95 of the intervals would contain the true μ. Any specific interval either contains μ or it doesn't — you just don't know which.</div>
+          <div class="formula-box">CI = x̄ ± Z* · (σ/√n)     [95% CI: Z* = 1.96]</div>
+          <div class="memory-tip"><strong>🔑 Common exam mistake:</strong> Do NOT say "there's a 95% probability that μ is in this interval." The parameter μ is fixed — it's our estimate that varies. Say: "We are 95% confident the true mean lies between [lower] and [upper]."</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Sample size needed</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">To achieve a desired margin of error E, you need at least n observations. The key insight: to cut the margin of error in half, you must quadruple your sample size (because of the √n in the denominator).</div>
+          <div class="formula-box">n = (Z* · σ / E)²</div>
+          <div class="memory-tip"><strong>💡 Inverse square root relationship:</strong> Precision increases slowly as n grows. Going from n=100 to n=400 halves the margin of error — not quadruples it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 09 Hypothesis ── -->
+  <div class="section" id="hypothesis">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-title">Hypothesis testing</span>
+      <span class="tip-badge">Most tested</span>
+    </div>
+    <div class="bullets">
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">The logic of hypothesis testing</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">Assume H₀ (null hypothesis) is true. Collect data. Ask: "How likely is this data if H₀ were true?" If the data is very unlikely under H₀, reject H₀ in favor of Hₐ. We never prove H₀ true — we either reject it (evidence against) or fail to reject it (insufficient evidence to overturn it). Think of it like a criminal trial: H₀ is "innocent until proven guilty."</div>
+          <div class="memory-tip"><strong>⚖️ Court analogy:</strong> H₀ = innocent. Hₐ = guilty. Rejecting H₀ = guilty verdict. Failing to reject = not guilty (not the same as innocent — just not enough evidence). You can never "accept" H₀.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">Two-tailed vs. one-tailed tests</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def"><strong>Two-tailed (≠):</strong> Tests if the parameter differs from a value in either direction. Rejection regions are split equally in both tails. Critical values are ±Z_{α/2}. Use when you have no prior directional expectation. <strong>One-tailed (> or <):</strong> Tests for a specific direction only. All rejection region in one tail. Critical value is Z_α. More powerful if you predicted the direction correctly — but you must commit before seeing data.</div>
+          <div class="memory-tip"><strong>💡 Which to choose?</strong> If the research question says "different from," use two-tailed. If it says "greater than" or "less than," use one-tailed. When in doubt on an exam, two-tailed is the safer/more conservative choice.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-green"></span>
+          <span class="bullet-lbl">Type I & Type II errors</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">
+            <strong>Type I error (α):</strong> Rejecting H₀ when it's actually true. A false positive. You set α directly — typically 0.05 (5% chance of wrongly convicting an innocent person).<br><br>
+            <strong>Type II error (β):</strong> Failing to reject H₀ when it's actually false. A false negative. You miss a real effect. Power = 1 − β (probability of correctly catching a real effect).<br><br>
+            There's a trade-off: decreasing α (stricter standards) increases β. The only way to reduce both simultaneously is to increase sample size n.
+          </div>
+          <div class="memory-tip"><strong>🔑 Error matrix memory trick:</strong> Type I = "False Alarm" (you yelled fire when there wasn't one). Type II = "Missed Alarm" (you didn't yell fire when there was one). α is the false alarm rate you're willing to accept.</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-red"></span>
+          <span class="bullet-lbl">The 7 steps of hypothesis testing</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">
+            1. <strong>State H₀ and Hₐ</strong> in terms of the population parameter.<br>
+            2. <strong>Choose α</strong> (significance level, usually 0.05).<br>
+            3. <strong>Select the test statistic</strong> (Z or t — see the decision tree below).<br>
+            4. <strong>Determine the rejection region</strong> (the critical value(s) based on α and tails).<br>
+            5. <strong>Compute the test statistic</strong> from your sample data.<br>
+            6. <strong>Decision:</strong> If test statistic falls in rejection region (or p ≤ α), reject H₀.<br>
+            7. <strong>Conclusion:</strong> State what the result means in the context of the problem.
+          </div>
+          <div class="memory-tip"><strong>💡 Step 7 matters:</strong> Don't just say "reject H₀." Say "There is sufficient evidence at the 0.05 level to conclude that [population parameter] [direction] [value]."</div>
+        </div>
+      </div>
+      <div class="bullet">
+        <div class="bullet-head" onclick="toggle(this)">
+          <span class="bullet-marker m-blue"></span>
+          <span class="bullet-lbl">p-values</span>
+          <span class="bullet-chev">▶</span>
+        </div>
+        <div class="bullet-body">
+          <div class="bullet-def">The probability of observing a test statistic at least as extreme as yours, assuming H₀ is true. A small p-value means the data is very inconsistent with H₀. Decision rule: if p ≤ α, reject H₀. If p > α, fail to reject H₀. The p-value does NOT tell you the probability that H₀ is true — a common misconception.</div>
+          <div class="memory-tip"><strong>🔑 Interpretation:</strong> "If H₀ were true, data this extreme would only happen [p×100]% of the time by chance." Low p = surprising data under H₀ = evidence against H₀. "If p is low, H₀ must go."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Variable Key ── -->
+  <div class="section" id="variables">
+    <div class="section-header">
+      <span class="section-num">—</span>
+      <span class="section-title">Variable key</span>
+    </div>
+    <div class="search-row"><input type="text" id="varSearch" placeholder="Search variables…" oninput="filterVars()" /></div>
+    <div class="var-grid" id="varGrid"></div>
+  </div>
+
+  <!-- ── Test Statistic Tree ── -->
+  <div class="section" id="tree">
+    <div class="section-header">
+      <span class="section-num">—</span>
+      <span class="section-title">Test statistic decision tree</span>
+    </div>
+    <div class="tree">
+      <div class="tree-node">
+        <div class="tree-q">What are you testing?</div>
+        <div class="tree-branch">
+          <div class="tree-option"><span>mean (μ)</span> Continue below ↓</div>
+          <div class="tree-option"><span>proportion (p)</span> <span class="tree-result blue">Z = (p̂ − p₀) / √(p₀(1−p₀)/n)</span></div>
+        </div>
+      </div>
+      <div class="tree-node">
+        <div class="tree-q">Is the population σ known?</div>
+        <div class="tree-branch">
+          <div class="tree-option"><span>Yes, σ known</span> <span class="tree-result blue">Use Z = (x̄ − μ₀) / (σ/√n)</span></div>
+          <div class="tree-option"><span>No, σ unknown</span> Continue below ↓</div>
+        </div>
+      </div>
+      <div class="tree-node">
+        <div class="tree-q">Sample size?</div>
+        <div class="tree-branch">
+          <div class="tree-option"><span>n ≥ 30</span> <span class="tree-result blue">Use Z (CLT applies) with s instead of σ</span></div>
+          <div class="tree-option"><span>n &lt; 30</span> <span class="tree-result">Use t = (x̄ − μ₀) / (s/√n) with df = n−1</span></div>
+        </div>
+      </div>
+      <div style="margin-top:1rem; font-size:0.72rem; color:var(--ink3);">Note: t also requires the population to be approximately normal when n &lt; 30.</div>
+    </div>
+  </div>
+
+  <!-- ── Flashcards ── -->
+  <div class="section" id="flashcards">
+    <div class="section-header">
+      <span class="section-num">—</span>
+      <span class="section-title">Flashcards</span>
+    </div>
+    <div class="fc-area">
+      <div class="fc-progress" id="fcProgress"></div>
+      <div class="fc-wrap" onclick="fcFlip()">
+        <div class="fc-inner" id="fcInner">
+          <div class="fc-face front">
+            <div class="fc-tag" id="fcTag">Term</div>
+            <div class="fc-q" id="fcQ"></div>
+          </div>
+          <div class="fc-face back">
+            <div class="fc-tag">Answer</div>
+            <div class="fc-a" id="fcA"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <button class="fc-btn" onclick="fcMove(-1)">← Prev</button>
+        <button class="fc-btn" onclick="fcFlip()">Flip</button>
+        <button class="fc-btn" onclick="fcMove(1)">Next →</button>
+      </div>
+      <div class="fc-ctr" id="fcCtr"></div>
+    </div>
+  </div>
+
+  <!-- ── Study Tips ── -->
+  <div class="section" id="studytips">
+    <div class="section-header">
+      <span class="section-num">—</span>
+      <span class="section-title">Study tips to lock this in</span>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🔁</div>
+        <div class="tip-title">Do the flashcards in reverse</div>
+        <div class="tip-body">Once you can go from term → definition, try going definition → term. This forces deeper recall and catches shallow memorization. <strong>Reverse retrieval is much harder and much more effective.</strong></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">✍️</div>
+        <div class="tip-title">Write the 7 steps from memory</div>
+        <div class="tip-body">Close this guide and write all 7 steps of hypothesis testing on paper. Then check. The act of retrieval — not rereading — is what burns it in. <strong>Repeated testing beats repeated reading every time.</strong></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-title">Master the decision tree</div>
+        <div class="tip-body">The test statistic tree is one of the highest-yield items. Practice it until you can answer: "σ known? → Z. σ unknown + n&lt;30? → t." <strong>Draw it from scratch 3 times.</strong></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">❌</div>
+        <div class="tip-title">Know the common mistakes</div>
+        <div class="tip-body">1) Saying "95% probability μ is in the CI" (wrong — say "95% confident"). 2) Saying "accept H₀" (wrong — say "fail to reject"). 3) Confusing Type I and II errors. <strong>These are classic point-losers.</strong></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔗</div>
+        <div class="tip-title">Connect the concepts</div>
+        <div class="tip-body">Z-scores → Z-distribution → Confidence Intervals → Hypothesis Testing are all one chain. The Z-score formula is the backbone of nearly everything. <strong>If you own Z = (x−μ)/σ, you own half the course.</strong></div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📝</div>
+        <div class="tip-title">Memorize these 4 numbers</div>
+        <div class="tip-body"><strong>1.645</strong> = Z for 90% CI (one-tailed 5%)<br><strong>1.96</strong> = Z for 95% CI<br><strong>2.576</strong> = Z for 99% CI<br><strong>1.28</strong> = Z for 80% CI<br>These critical values appear constantly on exams.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+/* ── toggle bullets ── */
+function toggle(head) {
+  const body = head.nextElementSibling;
+  const chev = head.querySelector('.bullet-chev');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+
+/* ── variable data ── */
+const vars = [
+  { sym:"μ",  name:"Population mean",        desc:"True average of the entire population. Usually unknown — estimated by x̄.",                               cat:"Population" },
+  { sym:"σ",  name:"Population std dev",      desc:"True spread of the population. Square root of σ². Used in Z when known.",                               cat:"Population" },
+  { sym:"σ²", name:"Population variance",     desc:"Average of squared deviations from μ.",                                                                 cat:"Population" },
+  { sym:"N",  name:"Population size",         desc:"Total number of individuals in the population.",                                                         cat:"Population" },
+  { sym:"x̄",  name:"Sample mean",             desc:"Sum of sample values ÷ n. Point estimate of μ. Pronounced 'x-bar'.",                                   cat:"Sample" },
+  { sym:"s",  name:"Sample std dev",          desc:"Estimated spread. Used when σ is unknown. Formula divides by n−1.",                                     cat:"Sample" },
+  { sym:"s²", name:"Sample variance",         desc:"Average squared deviations from x̄, divided by n−1.",                                                   cat:"Sample" },
+  { sym:"n",  name:"Sample size",             desc:"Number of observations. Larger n → more precision, narrower CIs, more power.",                          cat:"Sample" },
+  { sym:"p̂",  name:"Sample proportion",       desc:"Successes ÷ n. Point estimate of population proportion p. 'p-hat'.",                                   cat:"Sample" },
+  { sym:"Z",  name:"Z-score / statistic",     desc:"(x − μ) / σ. Std dev units from the mean. Used with known σ or large n.",                              cat:"Test stats" },
+  { sym:"t",  name:"t-statistic",             desc:"(x̄ − μ₀) / (s/√n). Used when σ is unknown and n is small.",                                           cat:"Test stats" },
+  { sym:"α",  name:"Significance level",      desc:"Threshold for rejecting H₀. Typically 0.05. = probability of Type I error you accept.",                 cat:"Hypothesis" },
+  { sym:"β",  name:"Type II error rate",      desc:"Probability of missing a real effect. Power = 1 − β.",                                                  cat:"Hypothesis" },
+  { sym:"H₀", name:"Null hypothesis",         desc:"Default claim assumed true. We either reject it or fail to reject it.",                                 cat:"Hypothesis" },
+  { sym:"Hₐ", name:"Alternative hypothesis",  desc:"What we're trying to find evidence for (≠, >, or <).",                                                  cat:"Hypothesis" },
+  { sym:"p",  name:"p-value",                 desc:"Probability of data this extreme if H₀ is true. If p ≤ α, reject H₀.",                                 cat:"Hypothesis" },
+  { sym:"SE", name:"Standard error",          desc:"σ/√n. Std dev of the sampling distribution of x̄. Shrinks as n grows.",                                cat:"Estimation" },
+  { sym:"E",  name:"Margin of error",         desc:"Z* × SE. Half-width of a confidence interval.",                                                         cat:"Estimation" },
+  { sym:"CI", name:"Confidence interval",     desc:"x̄ ± E. Range likely to contain μ. 95% CI uses Z* = 1.96.",                                            cat:"Estimation" },
+  { sym:"Z*", name:"Critical value (Z)",      desc:"Z cutting off α/2 in each tail. 95%→1.96, 99%→2.576, 90%→1.645.",                                     cat:"Estimation" },
+  { sym:"df", name:"Degrees of freedom",      desc:"n − 1 for one-sample t-test. Controls t-distribution shape.",                                           cat:"Estimation" },
+  { sym:"r",  name:"Sample correlation",      desc:"Pearson's r. Strength/direction of linear relationship (−1 to +1).",                                    cat:"Sample" },
+  { sym:"ρ",  name:"Population correlation",  desc:"True linear relationship between two variables. Estimated by r.",                                        cat:"Population" },
+];
+
+const catClass = { Population:"cat-pop", Sample:"cat-samp", "Test stats":"cat-test", Hypothesis:"cat-hyp", Estimation:"cat-est" };
+
+function renderVars(list) {
+  document.getElementById('varGrid').innerHTML = list.map(v => `
+    <div class="var-card">
+      <div class="var-sym">${v.sym}</div>
+      <div class="var-right">
+        <div class="var-name">${v.name}</div>
+        <div class="var-desc">${v.desc}</div>
+        <span class="var-cat ${catClass[v.cat]}">${v.cat}</span>
+      </div>
+    </div>`).join('');
+}
+
+function filterVars() {
+  const q = document.getElementById('varSearch').value.toLowerCase();
+  renderVars(q ? vars.filter(v => v.sym.toLowerCase().includes(q) || v.name.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q)) : vars);
+}
+renderVars(vars);
+
+/* ── flashcards ── */
+const cards = [
+  { q:"Z-score formula", a:"Z = (x − μ) / σ\nNumber of standard deviations from the mean." },
+  { q:"Type I error (α)", a:"Rejecting a TRUE H₀.\nFalse positive. You control this with α." },
+  { q:"Type II error (β)", a:"Failing to reject a FALSE H₀.\nFalse negative. Power = 1 − β." },
+  { q:"p-value", a:"P(data this extreme | H₀ true).\nIf p ≤ α → reject H₀." },
+  { q:"95% Confidence Interval formula", a:"x̄ ± 1.96 × (σ/√n)\nZ* = 1.96 for 95%; 2.576 for 99%." },
+  { q:"Standard error", a:"SE = σ/√n\nStd dev of the sampling distribution of x̄." },
+  { q:"Central Limit Theorem", a:"For n ≥ 30, x̄ is approximately normal regardless of population shape." },
+  { q:"When to use t vs. Z", a:"Use t when σ is unknown and n < 30.\nUse Z when σ is known or n ≥ 30." },
+  { q:"Nominal scale", a:"Categories only — no order, no math.\nOnly valid stat: mode." },
+  { q:"Ordinal scale", a:"Ordered categories, unequal intervals.\nValid stat: median, percentiles." },
+  { q:"Interval scale", a:"Equal intervals, no true zero.\nValid: mean, std dev. Ratios not meaningful." },
+  { q:"Ratio scale", a:"Equal intervals + true zero.\nAll stats valid. Ratios are meaningful." },
+  { q:"Empirical rule", a:"±1σ: 68%  |  ±2σ: 95%  |  ±3σ: 99.7%\n(Normal distribution only)" },
+  { q:"Sample size formula", a:"n = (Z* · σ / E)²\nTo halve E, multiply n by 4." },
+  { q:"Forward probability", a:"Given x → find P.\nCompute Z = (x−μ)/σ → Z-table." },
+  { q:"Reverse probability", a:"Given P → find x.\nLook up Z → then x = μ + Zσ." },
+  { q:"Confidence interval interpretation", a:"'We are 95% confident that μ lies between [lower] and [upper].'\nNever say 'probability that μ is...'." },
+  { q:"Power of a test", a:"Power = 1 − β\nProbability of correctly rejecting a false H₀.\nIncreases with larger n." },
+  { q:"Two-tailed vs. one-tailed", a:"Two-tailed (≠): rejection in both tails.\nOne-tailed (> or <): rejection in one tail only." },
+  { q:"Degrees of freedom", a:"df = n − 1 for one-sample t-test.\nMore df → t approaches Z distribution." },
+];
+
+let fcIdx = 0, fcFlipped = false;
+const seen = new Set();
+
+function buildProgress() {
+  const p = document.getElementById('fcProgress');
+  p.innerHTML = cards.map((_, i) => `<div class="fc-dot ${i === fcIdx ? 'current' : seen.has(i) ? 'seen' : ''}" onclick="fcGoto(${i})"></div>`).join('');
+}
+
+function renderFC() {
+  document.getElementById('fcQ').textContent = cards[fcIdx].q;
+  document.getElementById('fcA').textContent = cards[fcIdx].a;
+  document.getElementById('fcTag').textContent = 'Term';
+  document.getElementById('fcCtr').textContent = `${fcIdx + 1} / ${cards.length}`;
+  if (fcFlipped) { document.getElementById('fcInner').classList.remove('flipped'); fcFlipped = false; }
+  buildProgress();
+}
+
+function fcFlip() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fcInner').classList.toggle('flipped', fcFlipped);
+  if (fcFlipped) seen.add(fcIdx), buildProgress();
+}
+
+function fcMove(d) {
+  fcIdx = (fcIdx + d + cards.length) % cards.length;
+  fcFlipped = false; document.getElementById('fcInner').classList.remove('flipped');
+  renderFC();
+}
+
+function fcGoto(i) { fcIdx = i; fcFlipped = false; document.getElementById('fcInner').classList.remove('flipped'); renderFC(); }
+
+renderFC();
+
+/* ── active nav on scroll ── */
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
